@@ -20,3 +20,9 @@ test("notes m121019091: BAD_ARGS for other malformed limits and positionals", as
     await assert.rejects(run(null, args), { code: "BAD_ARGS" }, JSON.stringify(args));
   }
 });
+
+test("notes m121019091: BAD_ARGS for a repeated --limit", async () => {
+  for (const args of [["--limit", "0", "--limit", "1"], ["--limit", "2", "--limit", "2"]]) {
+    await assert.rejects(run(null, args), { code: "BAD_ARGS" }, JSON.stringify(args));
+  }
+});
