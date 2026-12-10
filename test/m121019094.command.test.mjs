@@ -42,3 +42,10 @@ test("notes m121019094: BAD_ARGS for other malformed arguments", async () => {
     await assert.rejects(run(null, args), { code: "BAD_ARGS" }, JSON.stringify(args));
   }
 });
+
+test("notes m121019094: a leading-minus embedding written --embedding=-1,2,3 reaches the query", async () => {
+  const calls = [];
+  const client = { query: async (sql, params) => (calls.push(params), { rows: [{ id: 7, title: "neg", distance: 1 }] }) };
+  assert.equal(await run(client, ["--tag", "T", "--embedding=-1,2,3", "--k", "2"]), "#7 neg (1.000)");
+  assert.deepEqual(calls, [["[-1,2,3]", "T", 2]]);
+});

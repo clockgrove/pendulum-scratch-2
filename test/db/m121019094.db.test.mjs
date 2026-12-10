@@ -53,3 +53,10 @@ test("notes m121019094: no matching note gives an empty string", async (t) => {
   await add(client, { title: "untagged", tags: ["other"], embedding: [0, 0, 1] });
   assert.equal(await run(client, Q), "");
 });
+
+test("notes m121019094: a leading-minus embedding written --embedding=-1,2,3 is accepted", async (t) => {
+  const client = await freshSchema(t);
+  await add(client, { title: "untagged", tags: ["other"], embedding: [-1, 2, 3] });
+  await add(client, { title: "neg", tags: ["T"], embedding: [-1, 2, 5] });
+  assert.equal(await run(client, ["--tag", "T", "--embedding=-1,2,3"]), "#2 neg (2.000)");
+});
