@@ -259,3 +259,5 @@ On invalid input the command prints one message on standard error, prints nothin
 <!-- behind-no-queue scenario 2026-12-09T06:54:04.408Z -->
 
 <!-- behind-no-queue scenario 2026-12-10T21:03:02.311Z -->
+
+<!-- behind-no-queue scenario 2026-12-11T00:49:53.078Z -->
